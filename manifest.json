@@ -1,0 +1,16 @@
+{
+  "name": "Quản lý công việc",
+  "short_name": "FocusFlow",
+  "start_url": "/focusflow/",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#3b82f6",
+  "description": "Ứng dụng quản lý công việc cá nhân",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>",
+      "sizes": "100x100",
+      "type": "image/svg+xml"
+    }
+  ]
+}

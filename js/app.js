@@ -334,6 +334,17 @@ function initApp() {
   loadDarkMode(); // Thêm dòng này
   renderTasks();
   console.log(`🚀 FocusFlow đã sẵn sàng! ${tasks.length} công việc.`);
+  // Đăng ký Service Worker cho PWA
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker
+      .register("sw.js")
+      .then((registration) => {
+        console.log("📦 Service Worker đã đăng ký:", registration.scope);
+      })
+      .catch((error) => {
+        console.log("❌ Lỗi Service Worker:", error);
+      });
+  }
 }
 
 // ----- SỰ KIỆN LỌC -----
@@ -544,7 +555,29 @@ darkModeToggle.addEventListener("click", () => {
     enableDarkMode();
   }
 });
-
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").then(() => {
+    console.log("📦 Service Worker đã sẵn sàng (offline mode)");
+  });
+}
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.key === "n") {
+    e.preventDefault();
+    taskInput.focus();
+  }
+  if (e.ctrlKey && e.key === "k") {
+    e.preventDefault();
+    searchInput.focus();
+  }
+  if (e.ctrlKey && e.shiftKey && e.key === "P") {
+    e.preventDefault();
+    if (isPomodoroRunning) {
+      pausePomodoro();
+    } else {
+      startPomodoro();
+    }
+  }
+});
 // Gọi loadDarkMode trong initApp (xem bên dưới)
 // Khởi tạo hiển thị
 updatePomoDisplay();
